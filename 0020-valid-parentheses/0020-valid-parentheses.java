@@ -1,21 +1,14 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack<Character> stack = new Stack<>();
-        Map<Character, Character> mapping = new HashMap<>();
-        mapping.put(')', '(');
-        mapping.put('}', '{');
-        mapping.put(']', '[');
-
-        for (char c : s.toCharArray()) {
-            if (mapping.containsValue(c)) {
-                stack.push(c);
-            } else if (mapping.containsKey(c)) {
-                if (stack.isEmpty() || mapping.get(c) != stack.pop()) {
-                    return false;
-                }
-            }
-        }
-
-        return stack.isEmpty();        
+        Stack<Character> st = new Stack<>();
+        for(char ch:s.toCharArray()){
+            if(ch== '(' || ch=='{'|| ch=='[')st.push(ch);
+            else if(st.isEmpty())return false;
+            else if(ch==']'&& st.peek() != '[')return false;
+            else if(ch=='}'&& st.peek() != '{')return false;
+             else if(ch==')'&& st.peek() != '(')return false;
+             else st.pop();
+        }   
+        return st.isEmpty(); 
     }
 }
